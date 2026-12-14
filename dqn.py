@@ -36,7 +36,7 @@ class DQN(nn.Module):
             A = self.advantages(a)
 
             # Calc Q
-            Q = V + A - torch.mean(A, dim=-1, keepdim=True)
+            Q = V + A - torch.mean(A, dim=1, keepdim=True)
 
         else:
             Q = self.output(x)
